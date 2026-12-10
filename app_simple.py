@@ -77,9 +77,26 @@ def load_csv_to_db():
     except Exception as e:
         st.error(f"CSV load error: {e}")
 
-def safe_str(v): return str(v).strip() if pd.notna(v) else None
-def safe_int(v): return int(v) if pd.notna(v) else None
-def safe_float(v): return float(v) if pd.notna(v) else 0.0
+def safe_str(v):
+    if pd.isna(v) or str(v).strip() == '':
+        return None
+    return str(v).strip()
+
+def safe_int(v):
+    try:
+        if pd.isna(v) or str(v).strip() == '':
+            return None
+        return int(float(v))
+    except:
+        return None
+
+def safe_float(v):
+    try:
+        if pd.isna(v) or str(v).strip() == '':
+            return 0.0
+        return float(v)
+    except:
+        return 0.0
 
 def get_df(query, params=()):
     conn = sqlite3.connect(DB_FILE)
